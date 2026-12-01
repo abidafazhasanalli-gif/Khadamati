@@ -612,6 +612,10 @@ footer b{color:var(--ink)}
 .dp{display:grid;grid-template-columns:1fr 1.4fr 1.1fr;gap:8px}
 .dp.t2{grid-template-columns:1fr 1fr}
 .dp select{padding:10px 8px}
+.dpm{display:flex;gap:6px;margin-top:8px}
+.dpm button{flex:1;min-height:38px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-size:13.5px;font-weight:600}
+.dpm button.on{background:var(--brand-soft);color:var(--brand);border-color:var(--brand)}
+.dph{margin-top:6px;font-size:12.5px;color:var(--muted);min-height:18px}
 
 /* ---------- in-app viewer ---------- */
 .viewer{position:fixed;inset:0;z-index:40;background:var(--bg);display:none;flex-direction:column}
@@ -1119,15 +1123,13 @@ body.saud-open .saud-fab{display:none}
 
   <!-- ======== القنوات ======== -->
   <section class="view" id="v-channels">
-    <header class="top"><div class="top-row"><div class="brand"><b>القنوات</b></div></div>
-      <p>قنوات وقروبات الجامعة والكليات على تيليجرام.</p></header>
+    <header class="top"><div class="top-row"><div class="brand"><b>القنوات</b></div></div></header>
     <div id="chList"></div>
       </section>
 
   <!-- ======== الخدمات ======== -->
   <section class="view" id="v-services">
-    <header class="top"><div class="top-row"><div class="brand"><b>الخدمات</b></div></div>
-      <p>خدمات جامعة الإمام محمد بن سعود الإسلامية في مكان واحد.</p></header>
+    <header class="top"><div class="top-row"><div class="brand"><b>الخدمات</b></div></div></header>
     <div class="search" style="margin-top:16px">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="ابحث عن خدمة" autocomplete="off" aria-label="ابحث عن خدمة">
@@ -1136,17 +1138,11 @@ body.saud-open .saud-fab{display:none}
     <div class="h2row"><h2>خدمات الجامعة</h2><button class="mini" id="btnEditSvc">تعديل الخدمات</button></div>
     <div id="svcList"></div>
 
-    <div class="card notice">
-      <span class="notice-ic" data-ic="info"></span>
-      <p>إذا لم يُفتح رابط داخل التطبيق، مثل Awn، فانسخ الرابط والصقه في متصفحك.</p>
-    </div>
-
   </section>
 
   <!-- ======== المهام ======== -->
   <section class="view" id="v-tasks">
-    <header class="top"><div class="top-row"><div class="brand"><b>مهامي ومواعيدي</b></div><div class="top-actions"><button class="icon-btn" id="tasksBack" aria-label="الرئيسية"></button></div></div>
-      <p>سجّل الواجبات والاختبارات وتابع ما تبقّى منها.</p></header>
+    <header class="top"><div class="top-row"><div class="brand"><b>مهامي ومواعيدي</b></div><div class="top-actions"><button class="icon-btn" id="tasksBack" aria-label="الرئيسية"></button></div></div></header>
     <div class="fab-row" style="margin-top:16px"><button class="btn block" id="btnAddTask"></button></div>
     <h2 style="margin-top:20px">القادمة</h2>
     <div id="taskOpen"></div>
@@ -1156,8 +1152,7 @@ body.saud-open .saud-fab{display:none}
 
   <!-- ======== الأدوات ======== -->
   <section class="view" id="v-tools">
-    <header class="top"><div class="top-row"><div class="brand"><b>أدواتي</b></div></div>
-      <p>جدولك، وغيابك، ومعدلك، وملاحظاتك.</p></header>
+    <header class="top"><div class="top-row"><div class="brand"><b>أدواتي</b></div></div></header>
     <div class="seg" role="tablist">
       <button class="on" data-pane="sched">الجدول</button>
       <button data-pane="abs">الغياب</button>
@@ -1169,7 +1164,6 @@ body.saud-open .saud-fab{display:none}
       <div class="pad sc">
         <div class="card sc-card" id="calCard">
           <h2>التقويم الأسبوعي</h2>
-          <p class="muted">ارفع ملف التقويم الأسبوعي لفصلك (PDF)، فيظهر في الرئيسية رقم الأسبوع وكم بقي على نهاية الفصل. ارفع تقويم الفصل الجديد كل فصل.</p>
           <div id="calInfo"></div>
           <div class="cal-btns">
             <button class="btn block" id="calPick" type="button">رفع التقويم الأسبوعي (PDF)</button>
@@ -1187,15 +1181,13 @@ body.saud-open .saud-fab{display:none}
         </div>
         <div class="card lec-set">
           <h2>تنبيهات الدراسة</h2>
-          <p class="muted">كلها قابلة للإيقاف في أي وقت.</p>
           <label class="sc-sw"><span>تذكير المحاضرات وسؤال «هل حضرت؟»</span><input type="checkbox" role="switch" id="lecOn"></label>
           <label class="sc-sw"><span>تنبيه اقتراب حد الحرمان من الغياب</span><input type="checkbox" role="switch" id="absOn"></label>
-          <label class="sc-sw"><span>تذكير مواعيد التسليم (أسبوع، 3 أيام، 24 ساعة)</span><input type="checkbox" role="switch" id="dueOn"></label>
+          <label class="sc-sw"><span>تذكير مواعيد المهام (أسبوع، 3 أيام، 24 ساعة)</span><input type="checkbox" role="switch" id="dueOn"></label>
           <button class="btn ghost block" id="lecSys" type="button" style="margin-top:8px" hidden></button>
         </div>
         <div class="card sc-card">
           <h2>صوّر جدولك</h2>
-          <p class="muted">ارفع لقطة شاشة لجدولك من بوابة الجامعة أو صورة له. تُقرأ الأيام والأوقات والمقررات، ثم تراجعها قبل الحفظ.</p>
           <button class="btn block" id="scPick" type="button">تصوير الجدول أو اختيار صورة</button>
           <input type="file" id="scFile" accept="image/*" multiple hidden>
           <div class="sc-thumbs" id="scThumbs"></div>
@@ -1209,14 +1201,12 @@ body.saud-open .saud-fab{display:none}
           <div class="sc-canvas-wrap"><div class="sc-phone" id="scPhone"><canvas id="scCanvas" width="1170" height="2532" role="img" aria-label="معاينة الجدول"></canvas><div class="sc-clock" id="scClock" aria-hidden="true"><small>مساحة الساعة</small><b>٩:٤١</b></div></div></div>
           <div class="sc-stats"><span id="scStatL"></span><span id="scStatR"></span></div>
           <button class="btn block" id="scSave" type="button">حفظ الصورة</button>
-          <p class="muted sc-note">الصورة بجودة عالية، دون علامة مائية. تبقى بياناتك في جهازك فقط.</p>
         </div>
       </div>
     </div>
 
     <div class="pane" id="p-gpa">
       <div class="card prev">
-        <p class="muted" style="margin:0 0 10px">للمعدل التراكمي، أدخل معدلك وساعاتك السابقة (اختياري).</p>
         <div class="row">
           <div><label for="prevGpa">المعدل السابق</label><input id="prevGpa" type="number" inputmode="decimal" step="0.01" min="0" max="5" placeholder="0.00"></div>
           <div><label for="prevHrs">الساعات المجتازة</label><input id="prevHrs" type="number" inputmode="numeric" min="0" placeholder="0"></div>
@@ -1278,8 +1268,7 @@ body.saud-open .saud-fab{display:none}
 
   <!-- ======== المذاكرة ======== -->
   <section class="view" id="v-study">
-    <header class="top"><div class="top-row"><div class="brand"><b>مؤقت المذاكرة</b></div></div>
-      <p>اعمل بتركيز، ثم استرح قليلًا.</p></header>
+    <header class="top"><div class="top-row"><div class="brand"><b>مؤقت المذاكرة</b></div></div></header>
     <div class="card timer">
       <div class="ring">
         <svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="ringFg" cx="50" cy="50" r="44"/></svg>
@@ -1439,6 +1428,7 @@ const IC = {
   community:'<circle cx="12" cy="6" r="2.3"/><circle cx="5.5" cy="17" r="2.3"/><circle cx="18.5" cy="17" r="2.3"/><path d="M10.9 8 6.6 15M13.1 8l4.3 7M7.8 17h8.4"/>',
   mail:'<rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m4.5 8 7.5 5.5L19.5 8"/>',
   info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>',
+  psy:'<path d="M8.2 20.5v-3.4C6.1 15.8 5 13.7 5 11.3a7 7 0 0 1 14 0c0 2.4-1.1 3.9-2.7 4.9v4.3H8.2Z"/><path d="M12 14.4l-2.5-2.4a1.7 1.7 0 0 1 2.5-2.3 1.7 1.7 0 0 1 2.5 2.3L12 14.4Z"/>',
   awn:'<path d="M12 11.5 8.7 8.2a2.3 2.3 0 0 1 3.3-3.3l0 0a2.3 2.3 0 0 1 3.3 3.3L12 11.5Z"/><path d="M3 15.5h2.8l3 1.2h3.4a1.4 1.4 0 0 1 0 2.8H9.5M12.2 18.3l4.6-1.5a1.8 1.8 0 0 1 1.3 3.3L12.5 21.5H8.7l-2.9-1.3M3 14v7"/>',
   bot:'<rect x="3" y="11" width="18" height="10" rx="3"/><circle cx="8.5" cy="16" r="1.5"/><circle cx="15.5" cy="16" r="1.5"/><path d="M8 7l4-4 4 4M12 3v8M2 16h1M21 16h1"/>',
   sparkles:'<path d="m12 3 2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/><path d="M19 3v4M21 5h-4"/>',
@@ -1530,20 +1520,84 @@ const closeSheet = () => { sheet.classList.remove('on'); scrim.classList.remove(
 scrim.onclick = closeSheet;
 const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const opt = (v, t) => h('option', {value:v}, t);
-const makeDate = (init, back = 0) => {
+const HMONTHS = ['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+let _hf = null;
+const hParts = (date) => { try { _hf = _hf || new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', {year:'numeric', month:'numeric', day:'numeric', timeZone:'UTC'}); const p = {}; _hf.formatToParts(date).forEach(x => { if (x.type === 'year' || x.type === 'month' || x.type === 'day') p[x.type] = parseInt(x.value, 10); }); return p.year && p.month && p.day ? p : null; } catch (e) { return null; } };
+/* هجري (أم القرى) ← ميلادي: يبدأ بتقدير ثم يضبطه يومًا بيوم حتى يطابق */
+const hToG = (hy, hm, hd) => {
+  const t = new Date(), base = new Date(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate(), 12)), b = hParts(base); if (!b) return null;
+  const ord = (p) => (p.year * 12 + p.month) * 31 + p.day, want = ord({year:hy, month:hm, day:hd});
+  let cur = new Date(base.getTime() + Math.round((hy - b.year) * 354.367 + (hm - b.month) * 29.5306 + (hd - b.day)) * 864e5);
+  for (let i = 0; i < 60; i++) {
+    const p = hParts(cur); if (!p) return null;
+    if (p.year === hy && p.month === hm && p.day === hd) return cur;
+    cur = new Date(cur.getTime() + (want > ord(p) ? 1 : -1) * 864e5);
+  }
+  return null;
+};
+const makeDate = (init, back = 0, hj = false) => {
   const y0 = new Date().getFullYear();
+  const gYears = () => Array.from({length: Math.max(4 + back, 2050 - (y0 - back) + 1)}, (_, k) => opt(y0 - back + k, y0 - back + k));
   const d = h('select', {'aria-label':'اليوم'}, opt('', 'اليوم'), Array.from({length:31}, (_, i) => opt(i + 1, i + 1)));
   const m = h('select', {'aria-label':'الشهر'}, opt('', 'الشهر'), MONTHS.map((n, i) => opt(i + 1, n)));
-  const y = h('select', {'aria-label':'السنة'}, opt('', 'السنة'), Array.from({length: Math.max(4 + back, 2050 - (y0 - back) + 1)}, (_, k) => opt(y0 - back + k, y0 - back + k)));
-  const el = h('div', {class:'dp'}, d, m, y);
-  Object.defineProperty(el, 'value', {
-    get() {
-      if (!d.value && !m.value && !y.value) return '';
-      if (!(d.value && m.value && y.value)) return 'partial';
-      return y.value + '-' + String(m.value).padStart(2, '0') + '-' + String(d.value).padStart(2, '0');
-    },
-    set(v) { const x = String(v || '').split('-'); if (x.length === 3) { y.value = x[0]; m.value = +x[1]; d.value = +x[2]; } }
-  });
+  const y = h('select', {'aria-label':'السنة'}, opt('', 'السنة'), gYears());
+  const row = h('div', {class:'dp'}, d, m, y);
+  if (!hj) {
+    Object.defineProperty(row, 'value', {
+      get() {
+        if (!d.value && !m.value && !y.value) return '';
+        if (!(d.value && m.value && y.value)) return 'partial';
+        return y.value + '-' + String(m.value).padStart(2, '0') + '-' + String(d.value).padStart(2, '0');
+      },
+      set(v) { const x = String(v || '').split('-'); if (x.length === 3) { y.value = x[0]; m.value = +x[1]; d.value = +x[2]; } }
+    });
+    row.focus = () => d.focus();
+    return row;
+  }
+  /* نسخة تدعم الإدخال بالتاريخ الهجري (تقويم أم القرى)، ويُخزَّن التاريخ ميلاديًا دائمًا */
+  let cal = 'g';
+  const hy0 = (hParts(new Date()) || {year: 1448}).year;
+  const fill = () => {
+    d.replaceChildren(opt('', 'اليوم'), ...Array.from({length: cal === 'g' ? 31 : 30}, (_, i) => opt(i + 1, i + 1)));
+    m.replaceChildren(opt('', 'الشهر'), ...(cal === 'g' ? MONTHS : HMONTHS).map((n, i) => opt(i + 1, n)));
+    y.replaceChildren(opt('', 'السنة'), ...(cal === 'g' ? gYears() : Array.from({length: 7}, (_, k) => opt(hy0 + k, hy0 + k))));
+  };
+  const pad = (v) => String(v).padStart(2, '0');
+  const iso = () => {
+    if (!d.value && !m.value && !y.value) return '';
+    if (!(d.value && m.value && y.value)) return 'partial';
+    if (cal === 'g') return y.value + '-' + pad(m.value) + '-' + pad(d.value);
+    const g = hToG(+y.value, +m.value, +d.value);
+    return g ? g.toISOString().slice(0, 10) : 'invalid';
+  };
+  const setIso = (v) => {
+    const x = String(v || '').split('-'); if (x.length !== 3) return;
+    if (cal === 'g') { y.value = x[0]; m.value = +x[1]; d.value = +x[2]; return; }
+    const p = hParts(new Date(Date.UTC(+x[0], +x[1] - 1, +x[2], 12)));
+    if (p) { y.value = p.year; m.value = p.month; d.value = p.day; }
+  };
+  const hint = h('div', {class:'dph'});
+  const upd = () => {
+    const v = iso(); hint.textContent = '';
+    if (v === 'invalid') { hint.textContent = 'هذا اليوم غير موجود في هذا الشهر الهجري'; return; }
+    if (!/^\d{4}-\d\d-\d\d$/.test(v)) return;
+    const x = v.split('-').map(Number);
+    if (cal === 'h') hint.textContent = 'يوافق ميلاديًا: ' + x[2] + ' ' + MONTHS[x[1] - 1] + ' ' + x[0];
+    else { const p = hParts(new Date(Date.UTC(x[0], x[1] - 1, x[2], 12))); if (p) hint.textContent = 'يوافق هجريًا: ' + p.day + ' ' + HMONTHS[p.month - 1] + ' ' + p.year + ' هـ'; }
+  };
+  const bG = h('button', {type:'button', class:'on'}, 'ميلادي'), bH = h('button', {type:'button'}, 'هجري');
+  const setCal = (c) => {
+    if (c === cal) return;
+    const cur = iso(); cal = c;
+    bG.classList.toggle('on', c === 'g'); bH.classList.toggle('on', c === 'h');
+    fill();
+    if (/^\d{4}-\d\d-\d\d$/.test(cur)) setIso(cur);
+    upd();
+  };
+  bG.onclick = () => setCal('g'); bH.onclick = () => setCal('h');
+  [d, m, y].forEach((e) => e.addEventListener('change', upd));
+  const el = h('div', {class:'dpw'}, row, h('div', {class:'dpm'}, bG, bH), hint);
+  Object.defineProperty(el, 'value', { get: iso, set(v) { setIso(v); upd(); } });
   el.focus = () => d.focus();
   return el;
 };
@@ -1561,7 +1615,7 @@ const makeTime = () => {
 const openSheet = (title, fields, onSave, label = 'حفظ') => {
   const inputs = {};
   const body = fields.map(f => {
-    const el = f.type === 'date3' ? makeDate(null, f.back || 0)
+    const el = f.type === 'date3' ? makeDate(null, f.back || 0, !!f.hijri)
       : f.type === 'time2' ? makeTime()
       : f.options
       ? h('select', {id:'f-'+f.key}, f.options.map(o => h('option', {value:o[0]}, o[1])))
@@ -1591,7 +1645,7 @@ const AR_O = {ceb:'السيبوانية', haw:'الهاوايية', hmn:'اله�
 const RTL_L = new Set(['ar','iw','fa','ur','ps','sd','ug','yi','dv','ckb']);
 const setTxt = (el, t) => { if (el._t !== t) { el._t = t; el.textContent = t; } };
 const ADH = {en:'Time left until Adhan', bn:'আযানের বাকি আছে', ur:'اذان میں باقی وقت', id:'Sisa waktu menuju azan', ms:'Masa berbaki untuk azan', tr:'Ezana kalan süre', fr:"Temps restant avant l'adhan", fa:'مانده تا اذان', hi:'अज़ान में बाकी समय', ru:'До азана осталось', 'zh-CN':'距离宣礼还有', 'zh-TW':'距離宣禮還有', es:'Tiempo restante para el adhan', de:'Zeit bis zum Adhan', sw:'Muda uliobaki hadi adhana', ha:'Lokacin da ya rage kafin kiran sallah', so:'Waqtiga ka harsan aadaanka', ps:'تر اذان پاتې وخت', ta:'அதானுக்கு மீதமுள்ள நேரம்', ne:'अजानसम्म बाँकी समय', ja:'アザーンまでの残り時間', ko:'아잔까지 남은 시간', th:'เวลาที่เหลือก่อนอะซาน', vi:'Thời gian còn lại đến adhan', tl:'Natitirang oras bago ang adhan', uz:'Azongacha qolgan vaqt', kk:'Азанға дейін қалған уақыт', az:'Azana qalan vaxt', am:'ለአዛን የቀረው ጊዜ', it:"Tempo rimasto all'adhan", pt:'Tempo restante para o adhan', nl:'Tijd tot de adhan', pa:'ਅਜ਼ਾਨ ਤੱਕ ਬਾਕੀ ਸਮਾਂ', mr:'अजानपर्यंत उरलेला वेळ', te:'అజాన్‌కు మిగిలిన సమయం', gu:'અઝાન સુધીનો બાકી સમય', ml:'അദാന് ബാക്കി സമയം', kn:'ಅಜಾನ್‌ಗೆ ಉಳಿದ ಸಮಯ', ku:'ماوەی ماوە بۆ بانگ', tg:'То азон вақт монд', tk:'Azana galan wagt', ky:'Азанга чейин калган убакыт', mn:'Азан хүртэл үлдсэн хугацаа', my:'အဇာန်အထိ ကျန်ချိန်', km:'ពេលនៅសល់ទៅអាហ្សាន', si:'අසාන් වන තෙක් ඉතිරි කාලය'};
-const TRL = {'البلاك بورد':'Al-Blackboard','الخدمات الطلابية':'Al-Khadamat At-Tullabiyya','الإرشاد الأكاديمي':'Al-Irshad Al-Akadimi','السجل المهاري':'As-Sijill Al-Mahari','نظام التدريب الميداني':'Nizam At-Tadrib Al-Maydani','نظام تواصل عام':'Nizam Tawasul (Aam)','نظام تواصل للطلبة الدوليين':'Nizam Tawasul lit-Tullab Ad-Dawliyyin','نظام حقوقي':'Nizam Huquqi','بوابة الخريجين':'Bawwabat Al-Khirrijin','عون':'Awn',
+const TRL = {'البلاك بورد':'Al-Blackboard','الخدمات الطلابية':'Al-Khadamat At-Tullabiyya','الإرشاد الأكاديمي':'Al-Irshad Al-Akadimi','السجل المهاري':'As-Sijill Al-Mahari','نظام التدريب الميداني':'Nizam At-Tadrib Al-Maydani','نظام تواصل عام':'Nizam Tawasul (Aam)','نظام تواصل للطلبة الدوليين':'Nizam Tawasul lit-Tullab Ad-Dawliyyin','نظام حقوقي':'Nizam Huquqi','بوابة الخريجين':'Bawwabat Al-Khirrijin','عون':'Awn','العناية النفسية':'Al-Inaya An-Nafsiyya',
 'تحديثات الإمام':'Tahdithat Al-Imam','القروب العام':'Al-Group Al-Aam','الإدارة العامة للطلبة الدوليين':'Al-Idara Al-Amma lit-Tullab Ad-Dawliyyin','سكن الطلاب':'Sakan At-Tullab','أندية جامعة الإمام':'Andiyat Jamiat Al-Imam','استفسارات الأندية الطلابية':'Istifsarat Al-Andiya At-Tullabiyya',
 'الحاسوب':'Al-Hasoub','الأعمال':'Al-A\'mal','الهندسة':'Al-Handasa','العلوم':'Al-Ulum','الشريعة':'Ash-Shari\'a','اللُغات والترجمة':'Al-Lughat wa At-Tarjama','اللغة العربية':'Al-Lugha Al-Arabiyya','الإعلام':'Al-I\'lam','أصول الدين':'Usul Ad-Din','العلوم الاجتماعية':'Al-Ulum Al-Ijtima\'iyya','الطب والتمريض':'At-Tibb wat-Tamrid','التطبيقية':'At-Tatbiqiyya'};
 const trlEl = (n) => TRL[n] ? h('small', {class:'trl notranslate', translate:'no'}, TRL[n]) : null;
@@ -1622,7 +1676,6 @@ const openLang = () => {
   };
   inp.oninput = draw;
   sheet.replaceChildren(h('div', {class:'grab'}), h('h3', {}, 'الترجمة'),
-    h('p', {class:'muted', style:'margin:0 0 10px'}, 'اختر لغتك أو اكتب اسم دولتك، فيُترجم التطبيق كله تلقائيًا بترجمة جوجل (يلزم اتصال بالإنترنت).'),
     h('div', {class:'search', style:'margin:0 0 10px'}, svg('search'), inp), list,
     h('div', {class:'row'}, h('button', {class:'btn ghost', onclick:closeSheet}, 'إغلاق')));
   draw(); scrim.classList.add('on'); sheet.classList.add('on');
@@ -1650,7 +1703,8 @@ const DEFAULTS = [
   {id:'crmi', n:'نظام تواصل للطلبة الدوليين', d:'طلب جديد للطلبة الدوليين', u:'https://crm.imamu.edu.sa/WorkOrder.do?woMode=newWO&from=Templates&module=incident&reqTemplate=104&requestServiceId=3', c:'#0F766E', i:'supportglobe'},
   {id:'rights', n:'نظام حقوقي', d:'الخدمات والحقوق الطلابية', u:'https://es.imamu.edu.sa/Huquqi/Login', c:'#9F1239', i:'shield'},
   {id:'grad', n:'بوابة الخريجين', d:'خدمات الخريجين', u:'https://students.imamu.edu.sa/', c:'#1D4ED8', i:'cap'},
-  {id:'awn', n:'عون', d:'تسجيل الدخول إلى عون', u:'https://awn.imamu.edu.sa/', c:'#C2410C', i:'awn'}
+  {id:'awn', n:'عون', d:'تسجيل الدخول إلى عون', u:'https://awn.imamu.edu.sa/', c:'#C2410C', i:'awn'},
+  {id:'psy', n:'العناية النفسية', d:'الدعم والإرشاد النفسي للطلاب', u:'https://academicadvising.imamu.edu.sa/Enaya', c:'#BE185D', i:'psy'}
 ];
 const PALETTE = ['#0E7490','#6D28D9','#B45309','#047857','#BE185D','#1D4ED8'];
 /* أيقونة ولون تلقائيان لكل رابط جديد، مختلفان عمّا سبق */
@@ -1667,7 +1721,7 @@ if (!Array.isArray(S.svc)) S.svc = [];
 if (!Array.isArray(S.gone)) S.gone = [];
 DEFAULTS.forEach(d => {
   const x = S.svc.find(v => v.id === d.id);
-  if (!x) { if (!S.gone.includes(d.id)) { const at = d.id === 'crmi' ? S.svc.findIndex(v => v.id === 'crm') : -1; if (at >= 0) S.svc.splice(at + 1, 0, {...d}); else S.svc.push({...d}); } }
+  if (!x) { if (!S.gone.includes(d.id)) { const at = d.id === 'crmi' ? S.svc.findIndex(v => v.id === 'crm') : d.id === 'psy' ? S.svc.findIndex(v => v.id === 'awn') : -1; if (at >= 0) S.svc.splice(at + 1, 0, {...d}); else S.svc.push({...d}); } }
   else { if (!x.u && d.u) x.u = d.u; if (!x.d && d.d) x.d = d.d; }
 });
 const _crm = S.svc.find(v => v.id === 'crm'); if (_crm && /^نظام تواصل\s*$/.test(_crm.n)) _crm.n = 'نظام تواصل عام';
@@ -1794,8 +1848,8 @@ const renderTasks = () => {
   $('#stNextSub').className = inf ? 'rem ' + inf.st : '';
 };
 $('#btnAddTask').onclick = () => openSheet('إضافة مهمة', [
-  {key:'title', label:'ما المهمة؟', ph:'مثال: تسليم واجب الفيزياء'},
-  {key:'date', label:'التاريخ', type:'date3', value:(() => { const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); })()},
+  {key:'title', label:'ما المهمة؟', ph:'مثال: واجب الفيزياء'},
+  {key:'date', label:'التاريخ', type:'date3', hijri:true, value:(() => { const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); })()},
   {key:'time', label:'الوقت (اختياري)', type:'time2'}
 ], (v) => {
   if (!v.title) { toast('اكتب اسم المهمة'); return false; }
@@ -1918,10 +1972,9 @@ const renderAbs = () => {
   const box = $('#absList'), note = $('#absNote');
   if (note) {
     const auto = S.abs.some((a) => a.auto);
-    note.hidden = !auto;
-    note.textContent = S.absTerm === 'summer' ? 'فصل صيفي: الغياب المسموح نصف الفصل العادي (يُقرَّب للأعلى)، وأُضيفت مقرراتك تلقائيًا من الجدول.' : 'أُضيفت مقرراتك تلقائيًا من الجدول، والغياب المسموح 3 ساعات لكل ساعة أسبوعية للمقرر.';
+    note.hidden = true;
   }
-  if (!S.abs.length) { box.replaceChildren(h('div', {class:'empty'}, 'لا مقررات بعد. اعتمد جدولك لتُضاف تلقائيًا، أو أضف المقرر يدويًا.')); return; }
+  if (!S.abs.length) { box.replaceChildren(h('div', {class:'empty'}, 'لا مقررات بعد.')); return; }
   box.replaceChildren(...S.abs.map((a, i) => {
     const r = a.max ? a.n / a.max : 0, cls = (r >= 1 || (a.max - a.n) <= 0) ? 'over' : (r >= .5 || (a.max - a.n) <= 2) ? 'warn' : '';
     const left = a.max - a.n;
@@ -2922,8 +2975,7 @@ const studyStatsRender = () => {
       h('div', {}, h('b', {}, hm(today)), h('span', {}, 'اليوم')),
       h('div', {}, h('b', {}, hm(wk)), h('span', {}, 'هذا الأسبوع')),
       h('div', {}, h('b', {}, studyStreak() + ' يوم'), h('span', {}, 'أيام متتالية'))),
-    h('div', {class: 'ss-bars'}, days.map((x) => h('div', {class: 'ss-c' + (x.off ? ' off' : '') + (x.now ? ' now' : '')}, h('i', {style: 'height:' + Math.max(4, Math.round(x.m / mx * 86)) + 'px', title: hm(x.m)}), h('small', {}, DN[x.d.getDay()])))),
-    h('p', {class: 'muted ss-h'}, 'تُحسب الجلسات التي تكتمل كاملة في وضع «مذاكرة».'));
+    h('div', {class: 'ss-bars'}, days.map((x) => h('div', {class: 'ss-c' + (x.off ? ' off' : '') + (x.now ? ' now' : '')}, h('i', {style: 'height:' + Math.max(4, Math.round(x.m / mx * 86)) + 'px', title: hm(x.m)}), h('small', {}, DN[x.d.getDay()])))));
 };
 
 /* ===== الإنجازات ===== */
@@ -2950,7 +3002,7 @@ const openAch = () => {
   const grid = h('div', {class: 'ach-g'}, list.map((a) => { const ok = E[a.id] || a.ok;
     return h('div', {class: 'ach' + (ok ? ' on' : '')}, h('span', {class: 'ach-i'}, ICO(IC_TROPHY)), h('b', {}, a.t), h('small', {}, ok ? 'تم الإنجاز' : a.d + ' (' + a.v + '/' + a.g + ')')); }));
   customSheet('إنجازاتي', grid);
-  sheet.insertBefore(h('p', {class: 'muted ach-h'}, 'أوسمة تكسبها كلما استخدمت التطبيق (أنجزت ' + n + ' من ' + list.length + '). الباهت لم يكتمل بعد، وتحته ما تحتاجه لإكماله.'), grid);
+  sheet.insertBefore(h('p', {class: 'muted ach-h'}, 'أنجزت ' + n + ' من ' + list.length), grid);
 };
 
 /* ===== ألوان التطبيق ===== */
@@ -3986,11 +4038,11 @@ const SCHED_READER_URL = 'https://khadamati-reader.abid-afaz-hasan-alli.workers.
         id = 'w|' + it.key + '|' + it.left; small = 'تنبيه الغياب'; text = warnText(it.a, it.left);
         ack = () => { c.warned[it.key] = it.left; }; off = () => { c.abs = false; };
       } else if (it.type === 'duem') {
-        id = 'm|' + it.x.key + '|' + it.lvl; small = it.lvl === 0 ? 'انتهى موعد التسليم' : 'موعد تسليم قريب';
-        text = '«' + it.x.t.title + '»\nموعد التسليم: ' + dueFull(it.x.t) + '\n' + (it.lvl === 0 ? 'هل سلّمته؟' : 'باقٍ ' + leftWord(it.left) + ' · هل سلّمته؟');
+        id = 'm|' + it.x.key + '|' + it.lvl; small = it.lvl === 0 ? 'انتهى موعد المهمة' : 'موعد مهمة قريب';
+        text = '«' + it.x.t.title + '»\nموعد المهمة: ' + dueFull(it.x.t) + '\n' + (it.lvl === 0 ? 'هل أكملته؟' : 'باقٍ ' + leftWord(it.left) + ' · هل أكملته؟');
         ack = () => { c.dueN[it.x.key] = it.lvl; }; off = () => { c.due = false; };
       } else {
-        id = 'd|' + it.k; small = it.k.endsWith('am') ? 'مواعيد التسليم · صباح اليوم' : 'مواعيد التسليم · مساء اليوم';
+        id = 'd|' + it.k; small = it.k.endsWith('am') ? 'مواعيد المهام · صباح اليوم' : 'مواعيد المهام · مساء اليوم';
         text = it.list.slice(0, 3).map((x) => '«' + x.t.title + '» — باقٍ ' + leftWord(x.left)).join('\n') + (it.list.length > 3 ? '\nو' + (it.list.length - 3) + ' مهام أخرى' : '');
         ack = () => { c.dueD[it.k] = 1; }; off = () => { c.due = false; };
       }
@@ -4006,11 +4058,11 @@ const SCHED_READER_URL = 'https://khadamati-reader.abid-afaz-hasan-alli.workers.
           if (done) { t.done = true; save(); renderTasks(); }
           showCard(done ? 'أحسنت' : 'حسنًا', done ? 'تم تسجيل «' + t.title + '» كمنجزة' : 'سنذكّرك بـ«' + t.title + '» في الموعد القادم', [], 3800);
         };
-        showCard(small, text, [h('div', {class: 'lec-act'}, h('button', {class: 'lec-y', type: 'button', onclick: () => reply(true)}, svg('check'), h('span', {}, 'سلّمته')), h('button', {class: 'lec-w', type: 'button', onclick: () => reply(false)}, h('span', {}, 'لم أكمله بعد'))),
-          h('button', {class: 'adk-off', type: 'button', onclick: () => { c.due = false; save(); sync(); hide(); toast('تم إيقاف تنبيهات التسليم. فعّلها من «أدواتي ← الجدول»'); }}, 'إيقاف تنبيهات التسليم')], 60000);
+        showCard(small, text, [h('div', {class: 'lec-act'}, h('button', {class: 'lec-y', type: 'button', onclick: () => reply(true)}, svg('check'), h('span', {}, 'أكملته')), h('button', {class: 'lec-w', type: 'button', onclick: () => reply(false)}, h('span', {}, 'لم أكمله بعد'))),
+          h('button', {class: 'adk-off', type: 'button', onclick: () => { c.due = false; save(); sync(); hide(); toast('تم إيقاف تنبيهات المهام. فعّلها من «أدواتي ← الجدول»'); }}, 'إيقاف تنبيهات المهام')], 60000);
         return;
       }
-      const stop = h('button', {class: 'adk-off', type: 'button', onclick: () => { off(); save(); sync(); hide(); toast('تم إيقاف هذا النوع من التنبيهات. فعّله من «أدواتي ← الجدول»'); }}, it.type === 'warn' ? 'إيقاف تنبيهات الغياب' : 'إيقاف تنبيهات التسليم');
+      const stop = h('button', {class: 'adk-off', type: 'button', onclick: () => { off(); save(); sync(); hide(); toast('تم إيقاف هذا النوع من التنبيهات. فعّله من «أدواتي ← الجدول»'); }}, it.type === 'warn' ? 'إيقاف تنبيهات الغياب' : 'إيقاف تنبيهات المهام');
       showCard(small, text, [h('button', {class: 'adk-off', type: 'button', onclick: hide}, 'حسنًا'), stop], 20000);
       return;
     }
@@ -4021,7 +4073,7 @@ const SCHED_READER_URL = 'https://khadamati-reader.abid-afaz-hasan-alli.workers.
       if (!canSys() || c.sent[g.gk + it.type]) { save(); return; }
       c.sent[g.gk + it.type] = Date.now();
       if (it.type === 'pre') { c.pre[g.gk] = Date.now(); sysNotify('محاضرة بعد قليل', g.course + ' — الساعة ' + fmtT(g.start), g.gk, false); }
-      else sysNotify('هل حضرت محاضرة ' + g.course + '؟', 'اضغط حضرت أو غبت ليُحتسب الغياب تلقائيًا', g.gk, true);
+      else sysNotify('هل حضرت محاضرة ' + g.course + '؟', '', g.gk, true);
       save(); return;
     }
     if (busy() || shown) return;
@@ -4032,7 +4084,7 @@ const SCHED_READER_URL = 'https://khadamati-reader.abid-afaz-hasan-alli.workers.
         [h('button', {class: 'adk-off', type: 'button', onclick: hide}, 'حسنًا'), offBtn()], 16000);
     } else {
       cur = g.gk; save();
-      noteOnce(g.gk + 'ask', 'هل حضرت محاضرة ' + g.course + '؟', 'اضغط حضرت أو غبت ليُحتسب الغياب تلقائيًا', g.gk, true);
+      noteOnce(g.gk + 'ask', 'هل حضرت محاضرة ' + g.course + '؟', '', g.gk, true);
       const reply = (r) => { const m = answer(g.gk, r); cur = ''; showCard(r === 'y' ? 'تقبّل الله' : 'تم التسجيل', m || '', [], 3800); setTimeout(tick, 4200); };
       showCard(it.back ? 'محاضرة أمس' : 'انتهت المحاضرة', 'هل حضرت محاضرة «' + g.course + '»؟',
         [h('div', {class: 'lec-act'}, h('button', {class: 'lec-y', type: 'button', onclick: () => reply('y')}, svg('userCheck'), h('span', {}, 'حضرت')), h('button', {class: 'lec-n', type: 'button', onclick: () => reply('n')}, svg('userX'), h('span', {}, 'غبت'))), offBtn()], 60000);
@@ -4057,7 +4109,7 @@ const SCHED_READER_URL = 'https://khadamati-reader.abid-afaz-hasan-alli.workers.
       for (const g of groupsOn(d)) {
         const preAt = t0 + (g.start - 120) * MIN, askAt = t0 + g.end * MIN;
         if (!c.pre[g.gk] && preAt > now) out.push({id: 'p|' + g.gk, at: preAt, tag: g.gk, title: 'محاضرة بعد ساعتين', body: g.course + ' — الساعة ' + fmtT(g.start)});
-        if (!c.ans[g.gk] && askAt > now) out.push({id: 'a|' + g.gk, at: askAt, tag: g.gk, title: 'هل حضرت محاضرة ' + g.course + '؟', body: 'اضغط حضرت أو غبت ليُحتسب الغياب تلقائيًا',
+        if (!c.ans[g.gk] && askAt > now) out.push({id: 'a|' + g.gk, at: askAt, tag: g.gk, title: 'هل حضرت محاضرة ' + g.course + '؟', body: '',
           data: {gk: g.gk, course: g.course, n: g.n}, actions: [{action: 'yes', title: 'حضرت'}, {action: 'no', title: 'غبت'}], sticky: true});
       }
     }
@@ -4066,15 +4118,15 @@ const SCHED_READER_URL = 'https://khadamati-reader.abid-afaz-hasan-alli.workers.
       for (const x of tasks) {
         for (const [lvl, ms] of [[7, 7 * D1], [3, 3 * D1], [1, D1]]) {
           const at = x.due - ms, id = 'm|' + x.key + '|' + lvl;
-          if (at > now && (c.dueN[x.key] === undefined || lvl < c.dueN[x.key])) out.push({id, at, tag: id, title: 'موعد تسليم قريب', body: '«' + x.t.title + '» — ' + dueFull(x.t) + ' · باقٍ ' + leftWord(ms) + '. افتح التطبيق لتأكيد التسليم'});
+          if (at > now && (c.dueN[x.key] === undefined || lvl < c.dueN[x.key])) out.push({id, at, tag: id, title: 'موعد مهمة قريب', body: '«' + x.t.title + '» — ' + dueFull(x.t) + ' · باقٍ ' + leftWord(ms) + '. افتح التطبيق لتأكيد الإنجاز'});
         }
-        if (x.due > now && (c.dueN[x.key] === undefined || c.dueN[x.key] > 0)) out.push({id: 'm|' + x.key + '|0', at: +x.due, tag: 'm|' + x.key + '|0', title: 'انتهى موعد التسليم', body: '«' + x.t.title + '». افتح التطبيق لتأكيد التسليم'});
+        if (x.due > now && (c.dueN[x.key] === undefined || c.dueN[x.key] > 0)) out.push({id: 'm|' + x.key + '|0', at: +x.due, tag: 'm|' + x.key + '|0', title: 'انتهى موعد المهمة', body: '«' + x.t.title + '». افتح التطبيق لتأكيد الإنجاز'});
       }
       for (let i = 0; i < 7; i++) for (const [slot, hh, lab] of [['am', 8, 'صباح'], ['pm', 18, 'مساء']]) {
         const d = new Date(base); d.setDate(d.getDate() + i); d.setHours(hh, 30, 0, 0);
         const at = d.getTime(), k = dayKey(d) + slot; if (at <= now || c.dueD[k]) continue;
         const list = tasks.map((x) => ({...x, left: x.due - at})).filter((x) => x.left > 0 && x.left <= 7 * D1).sort((a, b) => a.left - b.left);
-        if (list.length) out.push({id: 'd|' + k, at, tag: 'd|' + k, title: 'مواعيد التسليم · ' + lab + ' اليوم', body: list.slice(0, 3).map((x) => '«' + x.t.title + '» — باقٍ ' + leftWord(x.left)).join('\n')});
+        if (list.length) out.push({id: 'd|' + k, at, tag: 'd|' + k, title: 'مواعيد المهام · ' + lab + ' اليوم', body: list.slice(0, 3).map((x) => '«' + x.t.title + '» — باقٍ ' + leftWord(x.left)).join('\n')});
       }
     }
     return out;
@@ -4369,8 +4421,8 @@ const SCHED_READER_URL = 'https://khadamati-reader.abid-afaz-hasan-alli.workers.
     {
       const g = q.replace(/[\u064B-\u0652\u0640!؟?.,،؛\s]+/g, ' ').trim(), short = g.length <= 32;
       let lr = '';
-      if (short && /^(السلام عليكم|سلام عليكم|السلام|سلام|assalam|salam|السلام عليكم ورحمة الله( وبركاته)?)/i.test(g)) lr = 'وعليكم السلام ورحمة الله وبركاته، أهلًا بك. كيف أخدمك؟ يمكنك اختيار سؤال جاهز من الأسفل أو كتابة سؤالك.';
-      else if (short && /^(مرحبا|مرحباً|اهلا|أهلا|أهلاً|هلا|يا هلا|hi|hello|hey|صباح الخير|مساء الخير|صباح النور|مساء النور)/i.test(g)) lr = (/^(صباح|مساء)/.test(g) ? (/^صباح/.test(g) ? 'صباح النور' : 'مساء النور') + '، ' : '') + 'أهلًا وسهلًا بك. كيف أخدمك؟ يمكنك اختيار سؤال جاهز من الأسفل أو كتابة سؤالك.';
+      if (short && /^(السلام عليكم|سلام عليكم|السلام|سلام|assalam|salam|السلام عليكم ورحمة الله( وبركاته)?)/i.test(g)) lr = 'وعليكم السلام ورحمة الله وبركاته، أهلًا بك. كيف أخدمك؟';
+      else if (short && /^(مرحبا|مرحباً|اهلا|أهلا|أهلاً|هلا|يا هلا|hi|hello|hey|صباح الخير|مساء الخير|صباح النور|مساء النور)/i.test(g)) lr = (/^(صباح|مساء)/.test(g) ? (/^صباح/.test(g) ? 'صباح النور' : 'مساء النور') + '، ' : '') + 'أهلًا وسهلًا بك. كيف أخدمك؟';
       else if (short && /^(شكرا|شكراً|جزاك الله|بارك الله|الله يعطيك العافية|يعطيك العافية|thanks|thank you)/i.test(g)) lr = 'العفو، وجزاك الله خيرًا. أنا في خدمتك متى احتجت.';
       if (lr) {
         chatInput.value = ''; autosize();
